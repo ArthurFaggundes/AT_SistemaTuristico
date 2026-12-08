@@ -1,0 +1,26 @@
+﻿@page
+@model ValorReservaModel
+<!-- Ex. 03 -->
+
+<div class="text-center">
+    <h2 class="mb-3">Calcular Valor de Reserva</h2>
+
+    <form method="post">
+        <label for="Dias">Quantidade de dias</label>
+        <input asp-for="Dias" type="number" min="1" class="form-control" required placeholder="Ex.: 10"/>
+
+        <br />
+
+        <label for="ValorDiaria">Valor da diária</label>
+        <input asp-for="ValorDiaria" type="number" min="0" step="0.01" class="form-control" required placeholder="Ex.: 150"/>
+
+        <br />
+        <button type="submit" class="btn btn-primary">Calcular</button>
+    </form>
+    <div asp-validation-summary="All"></div>
+</div>
+    @if (Model.ValorTotal.HasValue)
+    {
+        <hr />
+        <h3> Valor total: @Model.ValorTotal.Value.ToString("C2", new System.Globalization.CultureInfo("pt-BR")) </h3> <p>(@Model.Dias dias)</p>
+    }

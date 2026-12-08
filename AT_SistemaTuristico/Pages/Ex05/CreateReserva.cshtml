@@ -1,0 +1,50 @@
+﻿@page
+@model CreateReservaModel
+<!-- Ex. 05 -->
+
+<div class="text-center d-flex flex-column align-center flex-wrap width-200">
+    <h3 class="mb-3">Criar Reserva</h3>
+
+    <form method="post">
+        <div class="d-flex flex-column">
+            <label for="ClienteId">ID do cliente</label>
+            <input asp-for="reservaModel.ClienteId" type="number" />
+            <span asp-validation-for="reservaModel.ClienteId" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div class="d-flex flex-column">
+            <label for="NomeCliente">Nome do cliente</label>
+            <input asp-for="reservaModel.NomeCliente" type="text" />
+            <span asp-validation-for="reservaModel.NomeCliente" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="PacoteTuristicoId">ID do Pacote Turístico</label>
+            <input asp-for="reservaModel.PacoteTuristicoId" type="number" />
+            <span asp-validation-for="reservaModel.PacoteTuristicoId" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="DataReserva">Data da Reserva</label>
+            <input asp-for="reservaModel.DataReserva" type="date" />
+            <span asp-validation-for="reservaModel.DataReserva" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Cadastrar</button>
+    </form>
+
+	@if (Request.HasFormContentType && ModelState.IsValid)
+	{
+        <hr/>
+        <h3>Reserva criada com sucesso!</h3>
+        <p>@Model.mensagem</p>
+	}
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

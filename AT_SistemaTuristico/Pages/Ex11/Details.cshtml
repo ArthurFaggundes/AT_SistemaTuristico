@@ -1,0 +1,37 @@
+@page
+@model DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes";
+}
+
+<h1>Detalhes</h1>
+
+<div>
+    <h4>Destino</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Destino.Nome)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Destino.Nome)
+        </dd>
+
+        <dt class = "col-sm-2">
+            Estado de Deleção
+        </dt>
+        @if (Model.Destino.isDeleted)
+        {
+            <dd class="col-sm-10">Excluído</dd>
+        }
+        else
+        {
+            <dd class="col-sm-10">Não Excluído</dd>
+        }
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Destino.Id">Editar</a> |
+    <a asp-page="./IndexDestino">Voltar para a Lista</a>
+</div>

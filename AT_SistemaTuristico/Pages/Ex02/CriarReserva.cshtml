@@ -1,0 +1,26 @@
+﻿@page
+@model CriarReservaModel
+<!-- Ex. 02 -->
+
+<div class="text-center">
+	<h2 class="mb-3">Criar Reserva</h2>
+	<form method="post">
+		<label for="ClienteId">ID do cliente:</label>
+		<input asp-for="ClienteId" type="number" min="1" class="form-control" required placeholder="Digite o ID do cliente" />
+
+		<br />
+
+		<label for="PacoteTuristicoId">ID do pacote turístico:</label>
+		<input asp-for="PacoteTuristicoId" type="number" min="1" class="form-control" required placeholder="Digite o ID do pacote turístico" />
+
+		<br />
+		<button class="btn btn-primary mt-2" type="submit">Criar reserva</button>
+	</form>
+	<div asp-validation-summary="All"></div>
+
+	@if (Model.Mensagem != null)
+	{
+		<hr />
+		<h3>@Model.Mensagem</h3>
+	}
+</div>

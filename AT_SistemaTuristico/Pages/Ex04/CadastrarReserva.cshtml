@@ -1,0 +1,41 @@
+﻿@page
+@model CadastrarReservaModel
+<!-- Ex. 04 -->
+
+<div class="text-center">
+    <h2 class="mb-3">Cadastrar reserva</h2>
+
+    <form method="post">
+        <div class="d-flex flex-column">
+            <label for="ClienteId">ID cliente</label>
+            <input asp-for="ClienteId" type="number" min="1" required placeholder="Ex: 1" />
+            <span asp-validation-for="ClienteId" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="PacoteTuristicoId">ID do Pacote Turístico</label>
+            <input asp-for="PacoteTuristicoId" type="number" min="1" required placeholder="Ex: 1" />
+            <span asp-validation-for="PacoteTuristicoId" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="DataReserva">Data da Reserva</label>
+            <input asp-for="DataReserva" type="date" />
+            <span asp-validation-for="DataReserva" class="text-danger"></span>
+        </div>
+
+        <br />
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+</div>
+
+@if (Model.Mensagem != null)
+{
+    <hr />
+    <h3> @Model.Mensagem </h3>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

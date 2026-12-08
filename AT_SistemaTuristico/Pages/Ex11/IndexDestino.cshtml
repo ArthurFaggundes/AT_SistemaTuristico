@@ -1,0 +1,50 @@
+@page
+@model IndexDestinoModel
+
+@{
+    ViewData["Title"] = "Destino";
+}
+
+<h1>Destino</h1>
+
+<p>
+    <a asp-page="Create">Criar novo Destino</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Destino[0].Nome)
+            </th>
+            <th>
+                Estado de Deleção
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Destino) 
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Nome)
+                </td>
+                <td>
+                    @if (item.isDeleted)
+                    {
+                        <span>Excluído</span>
+                    }
+                    else
+                    {
+                        <span>Não Excluído</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Detalhes</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Deletar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,43 @@
+﻿@page
+@model LoginModel
+@{ Layout = null; }
+<!-- Ex 12 -->
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@ViewData["Title"] - AT_SistemaTuristico</title>
+        <script type="importmap"></script>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AT_SistemaTuristico.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+        <div style="margin-top: 200px;" class="d-flex flex-column align-items-center">
+            <h2 class="mb-3">Login</h2>
+
+            <form method="post">
+                <div class="d-block">
+                    <label for="Usuario">Usuário</label>
+                    <input asp-for="Usuario" type="text" placeholder="ex: admin" />
+                </div>
+                <div class="d-block">
+                    <label for="Senha">Senha</label>
+                    <input asp-for="Senha" class="mt-3 mb-3" type="password" placeholder="ex: 123" />
+                </div>
+
+                <input type="hidden" asp-for="ReturnUrl" />
+                <button type="submit" class="btn btn-primary" style="width: 100%">Entrar</button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.MensagemErro))
+            {
+                <p class="btn btn-danger mt-3">
+                    @Model.MensagemErro
+                </p>
+            }
+        </div>
+    </body>
+</html>

@@ -1,0 +1,50 @@
+﻿@page
+@model CreatePacoteTuristicoModel
+<!-- Ex 05 -->
+
+<div class="text-center d-flex flex-column align-center flex-wrap width-200">
+    <h3 class="mb-3">Criar Pacote Turístico</h3>
+
+    <form method="post">
+        <div class="d-flex flex-column">
+            <label for="Titulo">Nome do Pacote</label>
+            <input asp-for="Titulo" type="text" />
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="CapacidadeMaxima">Capacidade Máxima</label>
+            <input asp-for="CapacidadeMaxima" type="number" />
+            <span asp-validation-for="CapacidadeMaxima" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="Preco">Valor do Pacote</label>
+            <input asp-for="Preco" type="number" step="0.01" />
+            <span asp-validation-for="Preco" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <div div class="d-flex flex-column">
+            <label for="DataInicio">Data da Reserva</label>
+            <input asp-for="DataInicio" type="date" />
+            <span asp-validation-for="DataInicio" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Cadastrar</button>
+    </form>
+
+	@if (Request.HasFormContentType && ModelState.IsValid)
+	{
+        <hr/>
+        <h3>Pacote turístico criado com sucesso!</h3>
+        <p>@Model.mensagem</p>
+	}
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,31 @@
+﻿@page
+@model ViewNotesModel
+<!-- Ex 08 -->
+
+<div class="text-center">
+	<h2 class="display-4">Escreva um texto</h2>
+	<form method="post">
+		<input asp-for="conteudoArquivo" type="text" class="form-control" placeholder="Digite seu texto aqui..." name="conteudoArquivo" required>
+		<span asp-validation-for="conteudoArquivo" class="text-danger"></span>
+
+		<button type="submit" class="btn btn-primary mt-2">Salvar Texto</button>
+	</form>
+        <hr/>
+
+        @if (Model.arquivos.Count == 0)
+        {
+            <p>Nenhum arquivo encontrado no momento... Escreva algo!</p>
+        }
+        else
+        {
+            <h3>Arquivos encontrados:</h3>
+            <ul class="list-group">
+                @foreach (var arq in Model.arquivos)
+                {
+                    <li class="list-group-item">
+                        <a href="@arq" target="_blank">@System.IO.Path.GetFileName(arq)</a>
+                    </li>
+                }
+            </ul>
+        }
+</div>

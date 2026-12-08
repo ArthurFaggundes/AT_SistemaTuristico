@@ -1,0 +1,25 @@
+﻿@page
+@model CalcularDescontoModel
+<!-- Ex. 01 -->
+
+<div class="text-center">
+    <h2 class="mb-3">Calculadora de Desconto</h2>
+    <form method="post" class="mb-3">
+
+        <label asp-for="precoOriginal">Valor da diária (R$):</label>
+        <input asp-for="precoOriginal" type="number" min="0.01" step="0.01" placeholder="Digite o valor original" required />
+        <button class="btn btn-primary" type="submit">Calcular Desconto</button>
+
+    </form>
+    @if (Model.precoFinal.HasValue)
+    {
+        <hr />
+        <h3>Resultado do cálculo</h3>
+        <p>Valor original @Model.precoOriginal.ToString("C2", new System.Globalization.CultureInfo("pt-BR"))</p>
+        <p class="text-success">Desconto (10%) - @Model.valorDesconto?.ToString("C2", new System.Globalization.CultureInfo("pt-BR"))</p>
+        <h4>
+            Valor final:
+            @Model.precoFinal?.ToString("C2", new System.Globalization.CultureInfo("pt-BR"))
+        </h4>
+    }
+</div>

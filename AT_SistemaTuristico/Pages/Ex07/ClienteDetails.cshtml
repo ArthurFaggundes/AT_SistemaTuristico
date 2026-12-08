@@ -1,0 +1,43 @@
+﻿@page "{id:int}"
+@model ClienteDetailsModel
+<!-- Ex. 07 -->
+
+<!--? exemplo:: /ClienteDetails/1 >> { Id = 1, Nome = "João Silva", Email = "joao.silva@email.com" } -->
+
+<div class="text-center">
+    @if (!string.IsNullOrEmpty(@Model.Cliente.Nome))
+    {
+        <h1 class="display-4">Detalhes de @Model.Cliente.Nome</h1>
+        <div style="margin-top: 20px;">
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-2">
+                    Id do cliente:
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Cliente.Id)
+                </dd>
+                <!-- --------------------------------- -->
+                <dt class="col-sm-2">
+                    Nome do cliente:
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Cliente.Nome)
+                </dd>
+                <!-- --------------------------------- -->
+                <dt class="col-sm-2">
+                    E-mail do cliente:
+                </dt>
+                <dd class="col-sm-10">
+                    @Html.DisplayFor(model => model.Cliente.Email)
+                </dd>
+                <!-- --------------------------------- -->
+            </dl>
+        </div>
+    }
+    else
+    {
+        <p>Nenhum cliente encontrado com esse ID.</p>
+    }
+</div>
+
